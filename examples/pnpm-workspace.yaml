@@ -1,3 +1,6 @@
+# 7 days, in minutes
+minimumReleaseAge: 10080
+
 # Packages with an install script. None of them needs it here.
 allowBuilds:
   bigint-buffer: false
