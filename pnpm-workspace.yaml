@@ -1,0 +1,8 @@
+# Packages with an install script. None of them needs it here.
+allowBuilds:
+  bigint-buffer: false
+  bufferutil: false
+  fsevents: false
+  keccak: false
+  secp256k1: false
+  utf-8-validate: false

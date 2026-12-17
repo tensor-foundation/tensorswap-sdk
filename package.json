@@ -18,13 +18,13 @@
   "scripts": {
     "build": "anchor build && bash scripts/cp_idl.sh",
     "build:test": "bash scripts/test_build.sh",
-    "build:ts": "rm -rf ./dist && yarn tsc && yarn tsc -p tsconfig.cjs.json",
+    "build:ts": "rm -rf ./dist && tsc && tsc -p tsconfig.cjs.json",
     "fast-test": "anchor test --skip-build -- --features testing",
-    "test": "yarn build:test && yarn fast-test",
+    "test": "pnpm build:test && pnpm fast-test",
     "push": "git push --atomic",
-    "publish:private": "yarn build:ts && yarn npm publish",
-    "publish:public": "yarn build:ts && npm publish --access public --registry https://registry.npmjs.org",
-    "upgrade": "yarn add @tensor-hq/tensor-common"
+    "publish:private": "pnpm build:ts && pnpm publish --no-git-checks",
+    "publish:public": "pnpm build:ts && npm publish --access public --registry https://registry.npmjs.org",
+    "upgrade:tensor": "pnpm add @tensor-hq/tensor-common"
   },
   "dependencies": {
     "@coral-xyz/anchor": "^0.26.0",
@@ -63,5 +63,5 @@
     "typescript": "^4.3.5",
     "yargs": "^17.5.1"
   },
-  "packageManager": "yarn@3.3.1"
+  "packageManager": "pnpm@11.29.0+sha512.d913f9b37cd5fe6780052e809774edabb7bdcf69a6e6d9b8fd3b38bc052fa8a7d891b6c201a38fb504a07ffce2e5e8c262ef54fb8f57db62f22d353a30bc8a96"
 }

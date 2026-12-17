@@ -10,10 +10,12 @@
   "license": "ISC",
   "dependencies": {
     "@project-serum/anchor": "^0.26.0",
+    "@solana/spl-token": "^0.3.7",
     "@solana/web3.js": "^1.75.0",
     "@tensor-hq/tensorswap-sdk": "^1.9.3"
   },
   "devDependencies": {
     "ts-node": "^10.9.1"
-  }
+  },
+  "packageManager": "pnpm@11.29.0+sha512.d913f9b37cd5fe6780052e809774edabb7bdcf69a6e6d9b8fd3b38bc052fa8a7d891b6c201a38fb504a07ffce2e5e8c262ef54fb8f57db62f22d353a30bc8a96"
 }

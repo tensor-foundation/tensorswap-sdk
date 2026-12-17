@@ -3,11 +3,11 @@
 ## Setup
 
 ```bash
-npm ci
+pnpm install
 ```
 
 ## Running a script
 
 ```bash
-node_modules/.bin/ts-node init_pool.ts
+pnpm ts-node init_pool.ts
 ```
