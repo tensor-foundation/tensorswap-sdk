@@ -10,7 +10,7 @@ const provider = new AnchorProvider(conn, new Wallet(keypair), {
 const swapSdk = new TensorSwapSDK({ provider });
 const HUNDRED_PCT_BPS = 100_00;
 
-async function getPoolBidDetails(poolAddress) {
+async function getPoolBidDetails(poolAddress: string) {
 
   // fetch pool 
   const pool = await swapSdk.fetchPool(new PublicKey(poolAddress));
@@ -47,7 +47,7 @@ async function getPoolBidDetails(poolAddress) {
   }
 
   // retrieve initial highest bid price if pool is double sided (config.startingPrice would be the initial lowest list price in that case)
-  var startingPriceBidSide: Number;
+  var startingPriceBidSide: Big;
   if (config.poolType == PoolType.Trade) {
 
     // on linear curvetype, subtract delta once and multiply by (1 - mmFee)
@@ -55,7 +55,7 @@ async function getPoolBidDetails(poolAddress) {
       startingPriceBidSide = config.startingPrice
         .sub(config.delta)
         .mul(Big(1)
-          .sub(Big(config.mmFeeBps)
+          .sub(Big(config.mmFeeBps!)
             .div(Big(HUNDRED_PCT_BPS))
           )
         );
@@ -70,7 +70,7 @@ async function getPoolBidDetails(poolAddress) {
           )
         )
         .mul(Big(1)
-          .sub(Big(config.mmFeeBps)
+          .sub(Big(config.mmFeeBps!)
             .div(Big(HUNDRED_PCT_BPS))
           )
         );
@@ -106,7 +106,7 @@ async function getPoolBidDetails(poolAddress) {
       (pool.takerSellCount - pool.takerBuyCount) * -1
     );
 
-  console.log("Pool has " + allowedCount + " bids left, bid range is: " + Number(currentHighestBidPrice / 1_000_000_000) + "-" + Number(currentLowestBidPrice / 1_000_000_000) + " SOL.");
+  console.log("Pool has " + allowedCount + " bids left, bid range is: " + Number(currentHighestBidPrice) / 1_000_000_000 + "-" + Number(currentLowestBidPrice) / 1_000_000_000 + " SOL.");
 }
 
 // helper function copied from https://github.com/tensor-hq/tensorswap-sdk/blob/main/src/tensorswap/prices.ts#L145

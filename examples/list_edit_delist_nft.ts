@@ -1,6 +1,7 @@
-import { AnchorProvider, BN, Wallet } from "@project-serum/anchor";
+import { AnchorProvider, BN, Wallet } from "@coral-xyz/anchor";
 import { LAMPORTS_PER_SOL, Transaction } from "@solana/web3.js";
-import { TensorSwapSDK } from "@tensor-hq/tensorswap-sdk";
+import { TOKEN_PROGRAM_ID } from "@solana/spl-token";
+import { TensorSwapSDK } from "@tensor-oss/tensorswap-sdk";
 import { conn, keypair, nftMint, nftSource } from "./common";
 
 const provider = new AnchorProvider(conn, new Wallet(keypair), {
@@ -15,6 +16,7 @@ const swapSdk = new TensorSwapSDK({ provider });
       owner: keypair.publicKey,
       nftMint,
       nftSource,
+      tokenProgram: TOKEN_PROGRAM_ID,
       // Create listing to sell for 0.1 SOL.
       price: new BN(0.1 * LAMPORTS_PER_SOL),
     });
@@ -42,6 +44,7 @@ const swapSdk = new TensorSwapSDK({ provider });
       nftMint,
       // (!!) Specify the destination ATA for the NFT.
       nftDest: nftSource,
+      tokenProgram: TOKEN_PROGRAM_ID,
     });
 
     const tx = new Transaction().add(...data.tx.ixs);

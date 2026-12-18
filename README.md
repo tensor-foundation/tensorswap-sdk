@@ -32,7 +32,7 @@ pnpm tsc
 Working examples can be found under `examples/`.
 
 ```ts
-const { AnchorProvider, Wallet } = require("@project-serum/anchor");
+const { AnchorProvider, Wallet } = require("@coral-xyz/anchor");
 const { Connection, Keypair, PublicKey } = require("@solana/web3.js");
 const {
   TensorSwapSDK,
