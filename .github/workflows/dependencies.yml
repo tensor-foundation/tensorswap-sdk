@@ -1,0 +1,64 @@
+name: Dependencies
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly, because new vulnerabilities also turn up when nothing changes here.
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    name: npm packages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Git checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.x
+          package-manager-cache: false
+
+      - name: Install pnpm
+        run: corepack enable pnpm
+
+      - name: Check release ages
+        run: |
+          folders=$(git ls-files '*package.json' | xargs dirname)
+          for folder in $folders; do
+            echo "$folder"
+            cd "$GITHUB_WORKSPACE/$folder"
+            if ! [ "$(pnpm config get minimumReleaseAge)" -ge 10080 ]; then
+              echo "::error::$folder/pnpm-workspace.yaml must set minimumReleaseAge to at least 10080"
+              exit 1
+            fi
+            # Checks the age of every locked version without installing anything.
+            if [ -f pnpm-lock.yaml ]; then
+              pnpm install --frozen-lockfile --lockfile-only
+            fi
+          done
+
+      # CONTRIBUTING.md describes what to do when this fails.
+      - name: Check for known vulnerabilities
+        run: |
+          failed=0
+          folders=$(git ls-files '*pnpm-lock.yaml' | xargs dirname)
+          for folder in $folders; do
+            echo "$folder"
+            cd "$GITHUB_WORKSPACE/$folder"
+            if ! pnpm audit --audit-level=high; then
+              echo "::error::pnpm audit failed in $folder"
+              failed=1
+            fi
+          done
+          exit $failed
