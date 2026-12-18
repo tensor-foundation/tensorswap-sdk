@@ -7,3 +7,10 @@ allowBuilds:
   bufferutil: false
   keccak: false
   utf-8-validate: false
+
+# The packages named in these lines ask for versions with known vulnerabilities.
+# Remove a line once its package no longer does.
+overrides:
+  axios@<0.34.0: ^0.34.0 # @tensor-hq/tensor-common
+  jayson@<5: ^5.1.0 # @solana/web3.js (jayson 4 needs old versions of uuid and stream-json)
+  toml@<5.0.1: ^5.0.1 # @coral-xyz/anchor
