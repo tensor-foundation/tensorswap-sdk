@@ -16,15 +16,11 @@
     "@tensor-hq:registry": "https://registry.npmjs.org"
   },
   "scripts": {
-    "build": "anchor build && bash scripts/cp_idl.sh",
-    "build:test": "bash scripts/test_build.sh",
-    "build:ts": "rm -rf ./dist && yarn tsc && yarn tsc -p tsconfig.cjs.json",
-    "fast-test": "anchor test --skip-build -- --features testing",
-    "test": "yarn build:test && yarn fast-test",
+    "build:ts": "rm -rf ./dist && tsc && tsc -p tsconfig.cjs.json",
     "push": "git push --atomic",
-    "publish:private": "yarn build:ts && yarn npm publish",
-    "publish:public": "yarn build:ts && npm publish --access public --registry https://registry.npmjs.org",
-    "upgrade": "yarn add @tensor-hq/tensor-common"
+    "publish:private": "pnpm build:ts && pnpm publish --no-git-checks",
+    "publish:public": "pnpm build:ts && npm publish --access public --registry https://registry.npmjs.org",
+    "upgrade:tensor": "pnpm add @tensor-hq/tensor-common"
   },
   "dependencies": {
     "@coral-xyz/anchor": "^0.26.0",
@@ -35,33 +31,18 @@
     "@tensor-hq/tensor-common": "^8.0.8",
     "@types/bn.js": "^5.1.0",
     "big.js": "^6.2.1",
-    "bn.js": "^5.2.0",
+    "bn.js": "^5.2.3",
     "js-sha256": "^0.9.0",
     "keccak256": "^1.0.6",
     "math-expression-evaluator": "^2.0.4",
-    "merkletreejs": "^0.3.11",
-    "uuid": "^8.3.2"
+    "merkletreejs": "^0.4.1",
+    "uuid": "^11.1.1"
   },
   "devDependencies": {
-    "@metaplex-foundation/mpl-token-auth-rules": "^2.0.0",
     "@metaplex-foundation/mpl-token-metadata": "^2.13.0",
     "@types/big.js": "^6.1.5",
-    "@types/chai": "^4.3.10",
-    "@types/chai-as-promised": "^7.1.4",
-    "@types/mocha": "^10.0.4",
-    "@types/uuid": "^8.3.4",
-    "@types/yargs": "^17.0.12",
-    "chai": "^4.3.6",
-    "chai-as-promised": "^7.1.1",
-    "chai-bn": "^0.3.1",
-    "exponential-backoff": "^3.1.0",
-    "jsbi": "^4.1.0",
-    "mocha": "^10.0.0",
     "prettier": "^2.5.1",
-    "ts-mocha": "^10.0.0",
-    "ts-node": "^10.9.1",
-    "typescript": "^4.3.5",
-    "yargs": "^17.5.1"
+    "typescript": "^4.3.5"
   },
-  "packageManager": "yarn@3.3.1"
+  "packageManager": "pnpm@11.29.1+sha512.c13adfdbf6ba9addb9714ca4dc9538819d49c16ed3f142ff1d509c259df825378f6884aa6c673b0c67ded5d08e7ca5e052393a4d638f72ef3981472989836c73"
 }

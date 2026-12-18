@@ -17,12 +17,14 @@ npm install @tensor-oss/tensorswap-sdk
 
 ### From source
 
+You need Node.js 22.13 or newer and pnpm 11.
+
 ```sh
 git clone https://github.com/tensor-hq/tensorswap-sdk.git
 cd tensorswap-sdk/
-yarn
+pnpm install
 # Build JS files
-yarn tsc
+pnpm tsc
 ```
 
 ## Example Code
@@ -30,7 +32,7 @@ yarn tsc
 Working examples can be found under `examples/`.
 
 ```ts
-const { AnchorProvider, Wallet } = require("@project-serum/anchor");
+const { AnchorProvider, Wallet } = require("@coral-xyz/anchor");
 const { Connection, Keypair, PublicKey } = require("@solana/web3.js");
 const {
   TensorSwapSDK,

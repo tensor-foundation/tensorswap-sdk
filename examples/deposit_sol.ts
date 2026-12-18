@@ -1,11 +1,11 @@
-import { AnchorProvider, Wallet, BN } from "@project-serum/anchor";
+import { AnchorProvider, Wallet, BN } from "@coral-xyz/anchor";
 import { PublicKey, LAMPORTS_PER_SOL, Transaction } from "@solana/web3.js";
 import { getAssociatedTokenAddress } from "@solana/spl-token";
 import {
   TensorSwapSDK,
   CurveTypeAnchor,
   PoolTypeAnchor,
-} from "@tensor-hq/tensorswap-sdk";
+} from "@tensor-oss/tensorswap-sdk";
 import { conn, keypair, whitelist } from "./common";
 
 const provider = new AnchorProvider(conn, new Wallet(keypair), {

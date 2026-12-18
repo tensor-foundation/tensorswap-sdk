@@ -1,10 +1,11 @@
-import { AnchorProvider, BN, Wallet } from "@project-serum/anchor";
+import { AnchorProvider, BN, Wallet } from "@coral-xyz/anchor";
 import { LAMPORTS_PER_SOL, PublicKey, Transaction } from "@solana/web3.js";
+import { TOKEN_PROGRAM_ID } from "@solana/spl-token";
 import {
   CurveTypeAnchor,
   PoolTypeAnchor,
   TensorSwapSDK,
-} from "@tensor-hq/tensorswap-sdk";
+} from "@tensor-oss/tensorswap-sdk";
 import { conn, keypair, nftMint, nftSource, whitelist } from "./common";
 
 const provider = new AnchorProvider(conn, new Wallet(keypair), {
@@ -20,6 +21,7 @@ const swapSdk = new TensorSwapSDK({ provider });
     // NFT to deposit.
     nftMint,
     nftSource,
+    tokenProgram: TOKEN_PROGRAM_ID,
     // Use the original config of your pool.
     config: {
       poolType: PoolTypeAnchor.NFT,
