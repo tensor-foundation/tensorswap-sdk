@@ -5,7 +5,6 @@ minimumReleaseAge: 10080
 allowBuilds:
   bigint-buffer: false
   bufferutil: false
-  fsevents: false
   keccak: false
   secp256k1: false
   utf-8-validate: false
