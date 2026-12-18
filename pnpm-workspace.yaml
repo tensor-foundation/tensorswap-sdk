@@ -15,8 +15,8 @@ overrides:
   jayson@<5: ^5.1.0 # @solana/web3.js (jayson 4 needs old versions of uuid and stream-json)
   toml@<5.0.1: ^5.0.1 # @coral-xyz/anchor
 
-auditConfig:
-  ignoreGhsas:
+audit:
+  ignore:
     # bigint-buffer (used by @solana/spl-token): buffer overflow in its compiled code, not fixed in any version.
     # Its install script is blocked above, so only its JavaScript version runs, which is not affected.
     - GHSA-3gc7-fjrx-p6mg
